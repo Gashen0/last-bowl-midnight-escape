@@ -1,3 +1,6 @@
+// Last Bowl at Midnight — entrypoint. The game in game/ is a one-room ramen-bar
+// escape room (pure Canvas 2D, no assets, no network); this program hands it in
+// by copying game/ and screenshots/ to /output and writing the dossier.
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
