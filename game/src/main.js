@@ -302,6 +302,11 @@ let last = now();
 function frame() {
   const t = now(), dt = Math.min(0.05, t - last); last = t;
   if (st.started && st.panel !== 'ending') st.elapsed += dt;
+  // Gentle nudge only once the room has truly stalled.
+  if (st.started && st.panel === 'room' && t - st.lastAction > 75 && t > st.toastUntil) {
+    st.lastAction = t;
+    toast('Stuck? The HINT button (or H key) nudges without spoiling. 💡', 4.5);
+  }
   if (st.shutterAnim > 0 && st.shutter < 1) {
     st.shutter = Math.min(1, st.shutter + dt / 1.7);
     if (st.shutter >= 1) {
